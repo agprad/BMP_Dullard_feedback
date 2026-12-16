@@ -19,7 +19,7 @@ function [BR, S, BI, B, X, T, species] = run_Drosophila_feedback_Dullard(n, tRan
 %        Change parameter values in that script before calling this function.
 %        Values are used as supplied and are not overwritten here.
 %        Diffusion inputs are um^2/min; production inputs are nM/min.
-%        Uses step sources for BMP and Sog.
+%        useMeasuredProfiles defaults to true. Set false for step sources.
 %        The former positional pars vector has been removed.
 %
 % Grid: n cell centers span the VM-to-DM half circumference; dx = Ltot/n.

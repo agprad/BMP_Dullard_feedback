@@ -2,7 +2,8 @@ function results = screen_dullard_drosophila(options)
 % LHS screen of Dullard parameters against WT, sog-/-, and sog-/+ data.
 % Run a small screen first, then increase NumSamples.
 % r = screen_dullard_drosophila(NumSamples=10, Seed=1);
-% Both solvers use step sources.
+% Both solvers use peak-normalized Dpp/Sog profiles by default. For the original
+% steps, call screen_dullard_drosophila(UseMeasuredProfiles=false).
 % All other parameters come from case4_parameters and remain fixed, except
 % phi_S is multiplied by 1, 0, or 0.5 for the three genotypes.
 % Scores compare BR (the signaling proxy) with relative pMad profiles.
@@ -15,6 +16,7 @@ arguments
         [0.1 1000; 0.0001 100; 0.0001 100]
     options.N (1,1) double {mustBeInteger,mustBePositive} = 55
     options.SampleTime (1,1) double {mustBeFinite,mustBePositive} = 60
+    options.UseMeasuredProfiles (1,1) logical = true
     options.DataDirectory (1,1) string = ""
     options.OutputDirectory (1,1) string = ""
     options.CheckpointEvery (1,1) double {mustBeInteger,mustBePositive} = 10
@@ -38,6 +40,11 @@ outputFile = fullfile(options.OutputDirectory, ...
 results.options = options;
 results.design = parameter_gen_dullard(options.NumSamples,options.Bounds,options.Seed);
 results.fixedParameters = case4_parameters();
+results.fixedParameters.useMeasuredProfiles = options.UseMeasuredProfiles;
+if options.UseMeasuredProfiles
+    % Cache the peak-normalized profiles before genotype-specific dosage.
+    results.fixedParameters.sourceProfiles = measured_dpp_sog_profiles(options.N);
+end
 results.genotypes = {'WT','sog-/-','sog-/+'};
 results.sogMultipliers = [1 0 0.5];
 results.scoreMode = 'wt_peak';

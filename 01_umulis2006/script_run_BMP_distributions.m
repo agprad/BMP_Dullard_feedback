@@ -15,6 +15,7 @@ if modelCase == 4 || modelCase == 5
 end
 
 parameters = case4_parameters();
+parameters.useMeasuredProfiles = true; % Cases 4 and 6. Use false for steps.
 
 % Select receptor model. Other extracellular parameters remain the same.
 switch modelCase

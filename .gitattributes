@@ -1,0 +1,5 @@
+# Preserve the supplied toolbox files byte for byte across platforms.
+MatCont7p6/** -text linguist-vendored
+*.mat binary
+*.fig binary
+*.mexw64 binary

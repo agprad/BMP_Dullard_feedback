@@ -1,0 +1,33 @@
+# Local runs, plots, scratch files and reference papers
+/output/
+/Figures/
+/tmp/
+/Papers/
+
+# Keep the MatCont distribution. Exclude local GUI state, continuation
+# workspaces and help build logs. The numerical branch is in stage 1.
+session.mat
+/MatCont7p6/Systems/BMP_Case3/
+/MatCont7p6/Systems/BMP_Case4/
+/MatCont7p6/Help/images.aux
+/MatCont7p6/Help/images.log
+
+# MATLAB creates these while editing, building or saving a checkpoint.
+*.asv
+*.m~
+*.autosave
+*.tmp.mat
+matlab.mat
+*.mex*
+!/MatCont7p6/LimitCycle/*.mexw64
+*.slxc
+*.slx.r*
+*.mdl.r*
+slprj/
+codegen/
+matlab_crash_dump.*
+
+# Workstation files
+.DS_Store
+Thumbs.db
+desktop.ini

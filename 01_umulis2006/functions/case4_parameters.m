@@ -1,5 +1,5 @@
 function parameters = case4_parameters()
-% Fixed case 4 parameters for the spatial simulations.
+% Fixed case 4 parameters shared by the plotting script and Dullard screen.
 % Parameters: Umulis 2006, supplement Table 1, Case 4 / Figure 2.
 % Units throughout: nM, minutes, micrometers.
 parameters = struct;

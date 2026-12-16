@@ -1,6 +1,6 @@
 function [p,dorsal] = feedback_sources(n,p)
-% Shared static inputs for the Case 4 reference simulation.
-% Tsg and Tolloid retain the original 150 um boundary from VM.
+% Shared static inputs for the Case 4 reference and Dullard simulations.
+% Tsg, Tolloid and Dullard retain the original 150 um boundary from VM.
 dorsal = (1:n) >= round(150*n/p.Ltot);
 p.etaTsg = p.phi_T * dorsal;
 p.Tld = p.tld_conc * dorsal;

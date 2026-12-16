@@ -1,13 +1,15 @@
 # Drosophila BMP patterning
 
-MATLAB simulations of the Umulis et al. (2006) model.
+MATLAB simulations of the Umulis et al. (2006) model with a Dullard extension.
 
 Open the repository root in MATLAB and run `setup_bmp` once per session.
-It adds the model folders to the MATLAB path.
+It adds the model folders to the MATLAB path. The Dullard parameter screen
+uses `lhsdesign` from the Statistics and Machine Learning Toolbox.
 
 | Stage | Code and inputs | Where to start |
 | --- | --- | --- |
 | [1 · Umulis 2006](01_umulis2006/) | Main paper reconstruction, supplementary models, and MatCont data | `reproduce_umulis2006` |
+| [2 · Dullard](02_dullard/) | Case 6, parameter sampling, experimental pMad targets, and screen plots | `screen_dullard_drosophila` |
 
 ## 1. Reproduce the main computational panels
 
@@ -39,6 +41,23 @@ Figures 2c and 15 use [the saved equilibrium branch](01_umulis2006/matcont/case4
 It contains `x`, `P0`, and `ActiveParams` from the MatCont 7.6 Case 4
 continuation `Case4_eqm/EP_EP(1).mat`. Plotting requires no MatCont
 installation. The Case 3 and 4 system definitions are in the same folder.
+
+## 2. Screen the Dullard extension
+
+Choose Case 6 in the distribution script for a single random parameter set.
+For a small screen using step sources, run the following from the root.
+
+```matlab
+setup_bmp
+steps = screen_dullard_drosophila(NumSamples=10, Seed=1);
+```
+
+Each screen compares the Case 4 reference and Dullard predictions against
+the WT, homozygous `sog` mutant, and heterozygous `sog` mutant pMad data
+in [02_dullard/data](02_dullard/data/). Use `DataDirectory` to supply a
+different folder with the same filenames. Checkpoints go to
+`output/dullard_screen/` by default. Load the `results` variable and call
+`plot_dullard_screen(results)` or `plot_interrupted_dullard_screen(results)`.
 
 ## MatCont 7.6
 

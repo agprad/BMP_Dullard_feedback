@@ -5,7 +5,7 @@ addpath(fileparts(stageDir));
 setup_bmp();
 
 n = 55;
-modelCase = 4; % 1-4: existing cases; 5: supplementary Figure 15
+modelCase = 4; % 1-4: existing cases; 5: supplementary Figure 15; 6: Dullard
 plotTimes = [15 30 45 60 10000];
 tRange = [0 plotTimes]; % Return profiles at the exact requested times.
 if modelCase == 4 || modelCase == 5
@@ -46,8 +46,27 @@ switch modelCase
             % that only if a later profile was explicitly requested.
             tRange = unique([0:0.25:120 delayEndTime]);
         end
+    case 6
+         solver = @run_Drosophila_feedback_Dullard;
+
+         % Draw one independent log-uniform parameter set per script run.
+         % Use rng(1) before running this script to reproduce a draw.
+
+         phi_Dd = [0.1 1000];
+         delta0 = [0.0001 100];
+         decDd  = [0.0001 100];
+         
+         randomFractions = rand(1,3);
+         parameters.phi_Dd = 10^(log10(phi_Dd(1)) + ...
+             randomFractions(1)*log10(phi_Dd(2)/phi_Dd(1))); % nM/min
+         parameters.delta0 = 10^(log10(delta0(1)) + ...
+             randomFractions(2)*log10(delta0(2)/delta0(1))); % nM^-1 min^-1
+         parameters.decDd = 10^(log10(decDd(1)) + ...
+             randomFractions(3)*log10(decDd(2)/decDd(1))); % min^-1
+         fprintf('Sampled Dullard parameters: phi_Dd = %.6g nM/min, delta0 = %.6g nM^-1 min^-1, decDd = %.6g min^-1\n', ...
+             parameters.phi_Dd, parameters.delta0, parameters.decDd);
     otherwise
-        error('Choose modelCase = 1, 2, 3, 4 or 5.');
+        error('Choose modelCase = 1, 2, 3, 4, 5 or 6.');
 end
 
 % Change any parameter above, or add experiment overrides here:
@@ -124,10 +143,11 @@ legend([hBR hB],{'BR','Extracellular BMP'},'Location','best');
 
 end
 
+% Cases 4 and 6 share the extracellular BMP and BR spatial plots.
 % Case 4 corresponds to supplementary Figure 13 / main Figure 2a-b.
 % Add 5 to plotTimes at the top to include the early main-text profile.
 % Main Figure 2c is a separate trajectory/equilibrium diagram.
-if modelCase == 4
+if modelCase == 4 || modelCase == 6
 
 [~,rows] = min(abs(T-plotTimes),[],1);
 labels = compose('%g min',T(rows));
@@ -135,7 +155,11 @@ colors = lines(numel(rows));
 
 figure('Color','w','Position',[100 100 1100 450]);
 layout = tiledlayout(1,2,'TileSpacing','compact');
-title(layout,'Case 4: positive feedback with endocytosis');
+if modelCase == 6
+    title(layout,'Case 6: positive feedback with Dullard');
+else
+    title(layout,'Case 4: positive feedback with endocytosis');
+end
 
 nexttile
 colororder(colors);
